@@ -76,7 +76,7 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
 #intro .primary{margin-top:clamp(26px,4.45vh,50px);min-height:clamp(52px,6.9vh,68px);padding-inline:clamp(28px,2.6vw,44px);font-size:clamp(15px,1.22vw,19px)}
 @keyframes arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 .active .arrive{animation:arrive 1.05s var(--ease) var(--delay,0s) backwards}
-#intro:not(.active) .cover{transform:scale(1.23);opacity:0}
+#intro:not(.active) .cover{transform:scale(1.06);opacity:0}
 @media(max-aspect-ratio:1/1){#land{background-image:var(--mobile)}}
 @media(min-aspect-ratio:22/10){#land{background-size:100% 109%;background-position:center 21%}}
 /* The decorated tree shares the same camera as the village. */
@@ -84,9 +84,9 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
 #pine::before{content:"";position:absolute;top:8%;left:49%;width:28%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(#fffedc 2%,#ffc74163 13%,transparent 68%);animation:pulse 2.1s infinite alternate ease-in-out}
 @keyframes pulse{to{opacity:.46}}
 [data-scene=gift] #pine,[data-scene=mail] #pine,[data-scene=letter] #pine{opacity:1;transform:translateX(-50%)}
-[data-scene=gift] #land,[data-scene=mail] #land,[data-scene=letter] #land{transform:scale(1.32);filter:brightness(.66) blur(2px)}
+[data-scene=gift] #land,[data-scene=mail] #land,[data-scene=letter] #land{transform:scale(1.32);opacity:.65}
 [data-scene=mail] #pine,[data-scene=letter] #pine{filter:blur(7px) brightness(.68);opacity:.66}
-[data-scene=mail] #land,[data-scene=letter] #land{filter:brightness(.56) blur(6px)}
+[data-scene=mail] #land,[data-scene=letter] #land{filter:brightness(.8) blur(6px)}
 [data-scene=wish] #land{transform:translateY(60%) scale(1.25);opacity:0}
 [data-scene=wish] #sky{opacity:1;transform:translateY(0)}
 [data-scene=final] #pine{opacity:1;transition:opacity 1.45s .2s,transform 1.5s var(--ease)}
@@ -320,13 +320,18 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
 #intro h1{font-size:min(5.8vw,8.6vh,106px)}
 #intro #from{margin-bottom:min(2.7vh,32px)}
 #intro .dedication{font-size:1.31em;margin:.08em 0 .04em}
-.admission{position:relative;isolation:isolate;margin-top:clamp(14px,2.5vh,40px);width:min(47vw,65vh,610px);perspective:980px}
-.admission:before{content:'';position:absolute;inset:-26% -20%;background:radial-gradient(ellipse,#e4a63c40,transparent 67%);pointer-events:none;z-index:-1}
-#begin{display:block;position:relative;width:100%;aspect-ratio:650/224;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:9px;transform-style:preserve-3d}
-#begin svg{width:100%;height:100%;display:block;overflow:visible}
-#ticketArt{transform:rotate(-3deg);filter:drop-shadow(0 13px 12px #01091eb0);transform-origin:47% 50%;will-change:transform}
-#begin{cursor:grab}
-#paperFold,#stockFold,#tearTip{pointer-events:none}
+.admission{position:relative;isolation:isolate;margin-top:clamp(14px,2.5vh,40px);width:min(47vw,65vh,610px)}
+.admission:before{content:'';position:absolute;inset:-26% -20%;background:radial-gradient(ellipse closest-side,#e4a63c40,transparent 96%);pointer-events:none;z-index:-1}
+#begin{display:block;position:relative;width:100%;aspect-ratio:650/224;overflow:visible;appearance:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#begin:focus-visible{outline:none}
+#begin:focus-visible:not([aria-disabled]) :is(#passBody>use,#stubEdge){stroke:#ffdf7b;stroke-width:6px}
+#begin:before{content:'';position:absolute;inset:12% -12% -29%;transform:rotate(-3deg);pointer-events:none;background:radial-gradient(ellipse closest-side,#01091eaa,transparent 98%);transition:opacity .4s}
+#begin.redeemed:before{opacity:0}
+#begin svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#ticketArt{position:absolute;inset:0;transform:rotate(-3deg);transform-origin:47% 50%;will-change:transform}
+#passBody{transform-origin:46.923% 50%;will-change:transform,opacity}
+#stubCanvas{will-change:transform}
+#paperFold,#stockFold,#tearTip,#passDust{pointer-events:none}
 #begin.dragging ~ #ticketHint{opacity:.22}
 #intro .admission{margin-top:clamp(16px,3.1vh,36px)}
 #ticketArt text{user-select:none;pointer-events:none}
@@ -336,13 +341,13 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
 #tearPart{cursor:grab}
 #begin.dragging,#begin.dragging #tearPart{cursor:grabbing}
 #ticketHint{margin:clamp(18px,3.5vh,43px) 0 0;font-size:clamp(13px,min(1.2vw,1.95vh),18px);letter-spacing:.015em;color:#fffbef;text-shadow:0 1px 4px #041432,0 0 14px #021330,0 0 22px #021630;transition:opacity .25s}
-#begin.redeemed + #ticketHint{opacity:0}
+#begin[aria-disabled] + #ticketHint{opacity:0}
 #begin.redeemed{pointer-events:none}
-#ticketLight{pointer-events:none;opacity:0;position:absolute;inset:-65% -10%;background:radial-gradient(ellipse at 64% center,#fff2b3 0%,#ffc56778 20%,transparent 56%)}
+#ticketLight{pointer-events:none;opacity:0;position:absolute;left:70%;top:50%;width:122%;height:186%;transform:translate(-50%,-50%);background:radial-gradient(ellipse closest-side,#fff2b3,#ffc56770 34%,#ffc56700 96%)}
 #begin.redeemed #ticketLight{animation:pass-glow .91s both}
 @keyframes pass-glow{0%,100%{opacity:0}40%{opacity:1}}
-#begin.dragging #tearShine{opacity:0}
-#tearShine{animation:sweep 5.4s ease-in-out infinite}
+#begin:is(.dragging,[aria-disabled]) #tearShine{opacity:0;animation-play-state:paused}
+#tearShine{animation:sweep 5.4s ease-in-out infinite;transition:opacity .18s}
 @keyframes sweep{0%,50%{transform:translateX(-350px)}78%,100%{transform:translateX(680px)}}
 @media(max-aspect-ratio:1/1){
  #intro{padding-bottom:calc(7 * var(--h) + var(--bottom))}
@@ -437,7 +442,8 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
    </h1>
    <div class="admission arrive" style="--delay:.38s">
     <button type="button" id="begin" aria-label="Tear your Christmas Pass to open the gift" aria-describedby="ticketHint">
-     <svg id="ticketArt" viewBox="0 0 650 224" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+     <span id="ticketArt" aria-hidden="true">
+     <svg id="passBody" viewBox="0 0 650 224" xmlns="http://www.w3.org/2000/svg">
       <defs>
        <linearGradient id="passStock" x1="0" x2=".88" y1=".2" y2=".8">
         <stop stop-color="#f1d19a"/><stop offset=".21" stop-color="#fff1cd"/><stop offset=".63" stop-color="#fff7da"/><stop offset="1" stop-color="#f5dca7"/>
@@ -449,10 +455,13 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
         <stop stop-color="#88480c"/><stop offset=".18" stop-color="#d89530"/><stop offset=".38" stop-color="#ffed96"/><stop offset=".58" stop-color="#9a570e"/><stop offset=".82" stop-color="#dfad4c"/><stop offset="1" stop-color="#935011"/>
        </linearGradient>
        <linearGradient id="passBeam"><stop stop-color="#fffbe0" stop-opacity="0"/><stop offset=".55" stop-color="#fffbe0" stop-opacity=".54"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
-       <filter id="stockTexture" x="0" y="0" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" seed="12" stitchTiles="stitch"/>
-        <feColorMatrix type="saturate" values="0"/>
-       </filter>
+       <radialGradient id="sparkHalo">
+        <stop stop-color="#ffdf8a"/><stop offset=".36" stop-color="#ffb639" stop-opacity=".48"/><stop offset="1" stop-color="#ffb639" stop-opacity="0"/>
+       </radialGradient>
+       <g id="paperSpark"><circle r="26" fill="url(#sparkHalo)"/><use href="#star" transform="scale(.76)"/></g>
+       <pattern id="stockTexture" patternUnits="userSpaceOnUse" width="96" height="96">
+        <image id="paperGrain" width="96" height="96"/>
+       </pattern>
        <clipPath id="passClip"><path id="passEdge"/></clipPath>
        <linearGradient id="silk" x1="0" y1=".16" x2="1" y2="0">
         <stop stop-color="#4b0011" stop-opacity=".82"/><stop offset=".23" stop-color="#710216" stop-opacity=".08"/>
@@ -469,10 +478,9 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
        </g>
 
       </defs>
-      <g id="passBody">
        <g clip-path="url(#passClip)">
         <rect width="500" height="224" fill="url(#passStock)"/>
-        <rect width="500" height="224" filter="url(#stockTexture)" opacity=".33" style="mix-blend-mode:multiply"/>
+        <rect width="500" height="224" fill="url(#stockTexture)"/>
         <path d="M19 9H452Q455 27 478 30V194Q455 197 452 215H19Q17 197 8 195V29Q17 27 19 9Z" fill="none" stroke="url(#passFoil)" stroke-width="3"/>
         <path d="M25 15H447Q453 33 472 35V189Q453 191 447 209H25Q23 196 14 191V33Q23 28 25 15Z" fill="none" stroke="#b77b2e" stroke-width="1.25"/>
         <g color="#ac7528"><use href="#cornerFiligree"/><use href="#cornerFiligree" transform="translate(0 224) scale(1 -1)"/></g>
@@ -488,9 +496,12 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
          <use href="#spray" width="52" height="18" color="#b07528" transform="translate(442 167) scale(-1 1)"/>
         </g>
         <path id="tearShine" d="M0 0H117L38 224H-79Z" fill="url(#passBeam)"/>
-        <path id="stockFold" d="M365 0H500V224H365Z" fill="url(#foldShadow)" opacity="0"/>
        </g>
        <use href="#passEdge" stroke="#feeab5" fill="none" stroke-width="1.6"/>
+     </svg>
+     <svg id="stubCanvas" viewBox="0 0 650 224" xmlns="http://www.w3.org/2000/svg">
+      <g id="foldLayer" clip-path="url(#passClip)">
+       <path id="stockFold" d="M365 0H500V224H365Z" fill="url(#foldShadow)" opacity="0"/>
       </g>
       <g id="tearPart">
        <path id="stubEdge" fill="url(#passRed)" stroke="#ffedbb" stroke-width="2.2" stroke-linejoin="round"/>
@@ -502,8 +513,10 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
        <g id="passStamp" transform="translate(570 177)"><use href="#holly" x="-33" y="-19" width="66" height="38" transform="rotate(-10)"/></g>
        <path id="paperFold" fill="url(#silk)" opacity="0"/>
       </g>
-      <g id="tearTip" opacity="0" color="#fff8d0"><use href="#star" transform="scale(1.45 2)" style="filter:drop-shadow(0 0 6px #ff9800)"/></g>
+      <g id="tearTip" opacity="0" color="#fff8d0"><use href="#star" transform="scale(1.45 2)"/></g>
+      <g id="passDust" color="#fff5cc"></g>
      </svg>
+     </span>
      <span id="ticketLight"></span>
     </button>
     <p id="ticketHint">Give the red tab a tug, or tap to open</p>
@@ -883,6 +896,7 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
    if($('pine').childElementCount)return;
    decorate($('pine'),[[49,8],[47,19],[40,24],[54,23],[47,28],[59,33],[32,34],[46,36],[64,35],[42,42],[58,42],[36,48],[60,52],[29,53],[71,47],[44,57],[25,58],[74,58],[18,68],[68,67],[52,67],[39,75],[83,72],[17,74],[61,80],[31,83],[15,89],[45,93],[78,87]]);
  }
+ treeLights();
  portrait.addEventListener('change',villageLights);
  document.addEventListener('pointermove',event=>{
    if(motion.matches || event.pointerType!=='mouse') return;
@@ -893,8 +907,8 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
  // use separate transparent canvases so text, buttons and paper stay crisp.
  const air=$('ambient').getContext('2d'), fx=$('effects').getContext('2d');
  const deep=$('sky').querySelector('canvas').getContext('2d');
- let w,h,dpr,snow=[],stars=[],meteors=[],bits=[],flight=null;
- let last=0,raf=0,nextMeteor=0,nextFire=0,frameClock=0;
+ let w,h,snow=[],stars=[],meteors=[],bits=[],flight=null,fxDirty=false;
+ let last=0,raf=0,nextMeteor=0,nextFire=0,frameClock=0,weatherTime=0;
  const gold=['#fff5cc','#ffcd67','#fff3d2','#f5ad47'];
  function sprite(inner,outer){
    const el=document.createElement('canvas');
@@ -919,7 +933,8 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
  function resize(){
    if(w===stage.clientWidth && h===stage.clientHeight)return;
    w=stage.clientWidth;h=stage.clientHeight;
-   dpr=Math.min(devicePixelRatio||1, w>960 ? 1.5 : 2);
+   // Only the soft particles use these buffers. Keep the SVG and type at full resolution.
+   const dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1250000/(w*h)));
    for(const ctx of [air,fx]){
      ctx.canvas.width=Math.round(w*dpr);ctx.canvas.height=Math.round(h*dpr);
      ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1030,7 +1045,7 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
    fx.globalAlpha=1;
  }
  document.addEventListener('pointerdown',e=>{
-   if(e.target!==field)scatter(e.clientX,e.clientY,'spark',8,gold,.58);
+   if(e.target!==field && !pass.contains(e.target))scatter(e.clientX,e.clientY,'spark',8,gold,.58);
  },{passive:true});
  // Sample the visible glyphs locally. Keep only their coordinates for the dust effect.
  function wishDust(){
@@ -1113,8 +1128,14 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
    raf=0;
    const dt=motion.matches?0:Math.min(.055,(now-last)/1000);
    frameClock+=dt;last=now;
-   renderAir(dt);
-   fx.clearRect(0,0,w,h);
+   // Keep the ticket at display refresh rate without repainting the whole sky each tick.
+   weatherTime+=dt;
+   if(scene!=='intro' || motion.matches || weatherTime>=.032){
+     renderAir(weatherTime);
+     weatherTime=0;
+   }
+   if(fxDirty)fx.clearRect(0,0,w,h);
+   fxDirty=bits.length>0 || !!flight || scene==='gift' || scene==='final';
    if(scene==='gift' && !motion.matches){
      for(let i=0;i<22;i++){
        const p=(i*.236+frameClock*.17)%1;
@@ -1188,6 +1209,18 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
      e.preventDefault();finishLetter();
    }
  });
+ // Paint the grain once so bending the ticket never recomputes a noise filter.
+ {
+   const tile=document.createElement('canvas');
+   tile.width=tile.height=96;
+   const ctx=tile.getContext('2d'),grain=ctx.createImageData(96,96);
+   for(let i=0;i<grain.data.length;i+=4){
+     grain.data[i]=103;grain.data[i+1]=54;grain.data[i+2]=9;
+     grain.data[i+3]=Math.random()**2*32;
+   }
+   ctx.putImageData(grain,0,0);
+   $('paperGrain').setAttribute('href',tile.toDataURL());
+ }
  // Coordinates are in the ticket's local, unrotated 650 by 224 space.
  const pass=$('begin'), body=$('passBody'), stub=$('tearPart'), art=$('ticketArt');
  const tab=$('stubEdge'), tip=$('tearTip'), rim=$('passRim'), innerRim=$('passRimInner');
@@ -1198,7 +1231,8 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
  const setTransform=(el,v)=>el.setAttribute('transform',v);
  const span=(x,min,max)=>Math.min(max,Math.max(min,x));
  let hold=null,ignoreClick=false,side=1,mode='idle',clockId=0,previous=0;
- let startedAt=0,phase=0,from=0,finishIn=0,triggered=false,prevStep=0;
+ let startedAt=0,phase=0,from=0,finishIn=0,startSlope=0,triggered=false,prevStep=0;
+ let tension=0,offsetX=0;
  let pull=0,p=0,bend=0,velocity=0,vy=0,vertical=0,grip=0,tilt=0,hover=0,throwSpeed=0;
  // Both halves use the same torn fibres, with circular holes in between.
  const seam=[];
@@ -1260,67 +1294,85 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
    $('silk').setAttribute('gradientTransform','rotate('+(-sign*curve*24)+' .5 .5) translate('+(-.14+.31*progress)+' 0)');
    rim.setAttribute('d',border(501,641,9,25));innerRim.setAttribute('d',border(507,635,15,23));
    print('passStars',571,43,71,18);print('passPull',570,93,95,58);
-   const off=6*Math.sin(phase*3.4)*(1-progress);
-   arrow.setAttribute('d','M'+xy(536+off,131)+' Q'+xy(567+off,147)+' '+xy(602+off,126)
-     +' M'+xy(588+off,119)+' L'+xy(602+off,126)+' '+xy(595+off,141));
+   arrow.setAttribute('d','M'+xy(536,131)+' Q'+xy(567,147)+' '+xy(602,126)
+     +' M'+xy(588,119)+' L'+xy(602,126)+' '+xy(595,141));
    const [ax,ay]=project(569,177),[bx,by]=project(604,177);
    setTransform($('passStamp'),'translate('+point(ax,ay)+') rotate('+(Math.atan2(by-ay,bx-ax)*180/Math.PI)+')');
  }
- function emit(y,n){
-   if(motion.matches)return;
-   const m=body.getScreenCTM();
-   if(!m)return;
-   const at=new DOMPoint(sx,y).matrixTransform(m);
-   scatter(at.x,at.y,'spark',n,gold,n>8?1.35:.48);
+ // Draw flecks in the ticket's own coordinates, without viewport or layout reads.
+ const dust=$('passDust'),foldLayer=$('foldLayer'),stubCanvas=$('stubCanvas');
+ // Move the printed half as a cached layer. Only the curling paper needs new paths.
+ function moveStock(x,y,angle){
+   body.style.transform='translate('+x/650*100+'%,'+y/224*100+'%) rotate('+angle+'deg)';
+   const tr='translate('+point(x,y)+') rotate('+angle+' 305 112)';
+   setTransform(foldLayer,tr);
+   return tr;
+ }
+ function flicker(y,burst=false){
+   if(motion.matches || !dust.animate)return;
+   const group=document.createElementNS(dust.namespaceURI,'g');
+   setTransform(group,foldLayer.getAttribute('transform')+' translate('+point(sx,y)+')');
+   dust.append(group);
+   const radius=burst?115:41,duration=burst?760:480;
+   for(let i=0;i<(burst?12:1);i++){
+     const star=document.createElementNS(dust.namespaceURI,'use');
+     star.setAttribute('href','#paperSpark');
+     star.setAttribute('color',gold[i%gold.length]);
+     group.append(star);
+     const a=random(0,tau),r=radius*random(.38,1),size=random(.38,.94);
+     star.animate([
+       {transform:'scale('+size+')',opacity:1},
+       {transform:'translate('+num(r*Math.cos(a))+'px,'+num(r*Math.sin(a)-19)+'px) scale(.08)',opacity:0}
+     ],{duration:duration*random(.74,1),easing:'ease-out',fill:'forwards'});
+   }
+   setTimeout(()=>group.remove(),duration);
  }
  function pose(){
-   // Paper resists briefly between successive perforations.
-   const normal=clamp(p), teeth=normal*bridges;
-   const rip=(Math.floor(teeth)+ease(teeth%1))/bridges;
-   const step=Math.floor(teeth);
-   const y=side===1?20+184*rip:204-184*rip;
-   const tension=.89*Math.sin(normal*1.59)+.11*normal+.11*grip+.034*Math.sin(teeth*tau);
-   paper(rip,tension,vertical);
-   const x=normal*(w<600?-16:13)+grip*3;
+   // Only the sparks follow individual perforations. The paper moves continuously.
+   const normal=clamp(p),step=Math.floor(normal*bridges);
+   const y=side===1?20+184*normal:204-184*normal;
+   tension=.86*Math.sin(normal*1.47)+.15*normal+.08*grip*(1-normal*.5);
+   paper(normal,tension,vertical);
+   offsetX=normal*(portrait.matches?-23:13)+grip*3;
    const angle=side*normal*2.5+vertical*.023;
-   const tr='translate('+point(x,vertical*.18)+') rotate('+angle+' 305 112)';
-   setTransform(body,tr);setTransform(stub,tr);
+   const tr=moveStock(offsetX,vertical*.18,angle);
+   setTransform(stub,tr);
    fold.setAttribute('opacity',clamp(tension*.86));
    fold.setAttribute('transform','translate('+num((1-normal)*60)+' 0)');
    setTransform(tip,tr+' translate('+point(sx,y)+')');
    tip.setAttribute('opacity',normal>.035 && normal<1?'.96':'0');
-   if(step>prevStep)emit(y,3);
+   if(step>prevStep && step<bridges)flicker(y);
    prevStep=step;
  }
  function detach(now){
    mode='fall';startedAt=now;
    pass.classList.add('redeemed');
    tip.setAttribute('opacity',0);
-   emit(side===1?204:20,27);
+   flicker(side===1?204:20,true);
  }
  function leaveIntro(){
    if(triggered)return;
    triggered=true;
-   treeLights();show('gift');
+   show('gift');
    busy=false;
  }
  function fall(t){
    // Carry the pull velocity through the release, then let air drag and gravity take over.
-   const decay=Math.exp(-6.2*t), flapping=Math.sin(15.5*t)*Math.exp(-1.55*t);
-   const roll=side*(38*(1-decay)+t*(63+throwSpeed*65));
-   const flip=1-.57*Math.sin(4.5*t)**2;
-   const x0=w<600?-13:16;
-   const x=x0+(w<600?48+throwSpeed*29:104+throwSpeed*80)*(1-Math.exp(-3.35*t))+Math.sin(t*8)*16;
-   const y=vertical*.18+(-105+vertical*1.54)*t+710*t*t;
-   paper(1,decay*1.05,vertical*decay,flapping);
+   const decay=(1+8*t)*Math.exp(-8*t),flapping=Math.sin(12*t)**2*Math.exp(-2.6*t);
+   const roll=side*(35*(1-decay)+t*(64+throwSpeed*52));
+   const flip=1-.46*Math.sin(4.3*t)**2;
+   const x=offsetX+(portrait.matches?41+throwSpeed*12:109+throwSpeed*66)*(1-Math.exp(-2.9*t))+Math.sin(t*7)*12;
+   const y=vertical*.18+(-80+vertical*1.2)*t+650*t*t;
+   paper(1,decay*tension,vertical*decay,flapping);
    setTransform(stub,'translate('+point(x,y)+') rotate('+((side*2.5+vertical*.023)*decay)+' 305 112) rotate('+roll+' 569 112) translate(569 112) scale('+flip+' 1) translate(-569 -112)');
-   stub.style.opacity=clamp(1-(t-.45)*2.1);
-   const recoil=Math.sin(t*17)*Math.exp(-6*t);
+   stub.style.opacity=1-ease(clamp((t-.36)/.33));
+   const recoil=Math.sin(t*14)*Math.exp(-5.8*t);
    const drift=ease(clamp((t-.16)/.73));
-   setTransform(body,'translate('+point(x0*decay-43*recoil+82*drift,vertical*.18*decay-19*recoil-100*drift)+') rotate('+((side*2.5+vertical*.023)*decay-side*(8*recoil+6*drift))+' 305 112)');
-   body.style.opacity=1-ease(clamp((t-.24)/.52));
-   fold.setAttribute('opacity',decay*.85);
-   if(t>.52)leaveIntro();
+   const stockX=portrait.matches?offsetX:offsetX*decay+82*drift;
+   moveStock(stockX-29*recoil,vertical*.18*decay-15*recoil-100*drift,
+     (side*2.5+vertical*.023)*decay-side*(6*recoil+6*drift));
+   body.style.opacity=1-ease(clamp((t-.24)/.45));
+   fold.setAttribute('opacity',body.style.opacity*decay*clamp(tension*.86));
  }
  function tick(now){
    clockId=0;
@@ -1329,22 +1381,24 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
      else{p=grip=vertical=0;pose()}
      return;
    }
+   // A late frame should not skip a large part of the tear or the release.
+   if(mode==='finish' || mode==='fall')startedAt+=Math.max(0,now-Math.max(previous,startedAt)-60);
    const dt=Math.max(0,Math.min(.044,(now-previous)/1000));
    previous=now;phase+=dt;
-   const age=(now-startedAt)/1000;
+   const age=Math.max(0,(now-startedAt)/1000);
    const pressed=!!hold || mode==='finish';
    const resting=mode==='idle' && !pressed;
    const h=resting?hover:0;
    grip+=((pressed?1:0)-grip)*(1-Math.exp(-dt*17));
    tilt+=(h-tilt)*(1-Math.exp(-dt*7));
    const wave=Math.sin(phase*1.63),yaw=tilt*6+Math.sin(phase*.95)*1.5;
-   art.style.transform='translate3d(0,'+num(3.75*wave-5*Math.abs(tilt)-grip*3)+'px,0) perspective(850px) rotateX('+num(3*wave+grip*5)+'deg) rotateY('+num(yaw)+'deg) rotateZ('+num(-3+1.35*Math.sin(phase*1.31)+tilt*2.6)+'deg) scale('+num3(1+grip*.032+Math.abs(tilt)*.021)+')';
    if(mode==='fall'){
      fall(age);
-     if(age>=.95)return;
+     if(age>=.69){leaveIntro();return}
    }else if(mode==='finish'){
      const t=clamp(age/finishIn);
-     const travel=from>.25?1-(1-t)**1.75:t*t*(2.62-1.62*t);
+     // Hermite interpolation keeps the drag's velocity through pointer release.
+     const travel=ease(t)+startSlope*t*(1-t)**2-.52*t*t*(1-t);
      p=lerp(from,1,travel);
      vertical+=((bend+side*13*Math.sin(t*Math.PI))-vertical)*(1-Math.exp(-dt*17));
      pose();
@@ -1361,16 +1415,18 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
      if(!hold && age>.49){mode='idle';p=velocity=vertical=vy=grip=0}
      pose();
    }
+   // On narrow screens, leave space for the loose corner to turn and fall.
+   const scale=1+grip*.032+Math.abs(tilt)*.021-(portrait.matches ? .115*ease(clamp(p)) : 0);
+   art.style.transform='translate3d(0,'+num(3.75*wave-5*Math.abs(tilt)-grip*3)+'px,0) perspective(850px) rotateX('+num(3*wave+grip*5)+'deg) rotateY('+num(yaw)+'deg) rotateZ('+num(-3+1.35*Math.sin(phase*1.31)+tilt*2.6)+'deg) scale('+scale.toFixed(5)+')';
    if(scene==='intro'||mode==='fall')clockId=requestAnimationFrame(tick);
  }
- function num3(n){return n.toFixed(3)}
  function animatePass(){
    if(clockId)return;
    previous=performance.now();clockId=requestAnimationFrame(tick);
  }
  function resetPass(){
    cancelAnimationFrame(clockId);clockId=0;
-   hold=null;ignoreClick=triggered=false;
+   hold=null;dust.replaceChildren();ignoreClick=triggered=false;
    mode='idle';side=1;prevStep=phase=p=pull=bend=velocity=vy=vertical=tilt=grip=hover=0;
    pass.classList.remove('dragging','redeemed');
    pass.removeAttribute('aria-disabled');
@@ -1383,14 +1439,15 @@ h1{font-size:clamp(42px,min(6.55vw,11vh),130px);letter-spacing:-.035em;text-shad
    pass.classList.remove('dragging');
    pass.setAttribute('aria-disabled','true');
    mode='finish';startedAt=performance.now();from=clamp(p);
-   finishIn=Math.max(.13,(.86-.27*throwSpeed)*(1-from));
+   finishIn=Math.max(.12,(.78-.31*throwSpeed)*(1-from));
+   startSlope=span(velocity*finishIn/Math.max(.001,1-from),throwSpeed*.8,2.3);
    if(motion.matches){leaveIntro();return}
    animatePass();
  }
  pass.addEventListener('pointerdown',e=>{
    if(busy || hold || !e.isPrimary || e.button!==0)return;
    const rect=pass.getBoundingClientRect();
-   const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(art.getScreenCTM().inverse());
+   const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(stubCanvas.getScreenCTM().inverse());
    side=local.y>127?-1:1;
    hold={id:e.pointerId,x:e.clientX,y:e.clientY,width:rect.width,last:e.timeStamp,speed:0,
      distance:Math.min(105,rect.width*.18,Math.max(32,(innerWidth-e.clientX)*.79)),moved:false};
